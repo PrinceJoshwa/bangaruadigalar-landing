@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
+@theme {
+  --color-gold: #cfb53b;
+  --color-cream: #f8efe3;
+  --color-maroon: #3a1d26;
+  --color-ink: #2c140d;
+  --color-saffron: #b96a3b;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+  --shadow-aura: 0 22px 60px -28px rgba(58, 29, 38, 0.28);
+  --shadow-halo: 0 10px 30px -12px rgba(207, 181, 59, 0.45);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: #f8efe3;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: #1e130f;
+  background:
+    radial-gradient(circle at top, rgba(207, 169, 95, 0.12), transparent 18%),
+    radial-gradient(circle at 82% 16%, rgba(199, 142, 131, 0.16), transparent 20%),
+    linear-gradient(180deg, #341f2b 0%, #583641 18%, #fcf6ee 18%, #f6ede1 100%);
+}
+
+* {
+  border-color: rgba(138, 59, 52, 0.1);
+}
+
+::selection {
+  background: rgba(138, 59, 52, 0.18);
+  color: #2c140d;
+}
+
+.ornament {
+  position: relative;
+}
+
+.ornament::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(207, 169, 95, 0.82),
+    rgba(138, 59, 52, 0.45),
+    rgba(255, 255, 255, 0.9)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lux-card {
+  background: linear-gradient(180deg, rgba(255, 251, 245, 0.94), rgba(246, 236, 225, 0.98));
+  backdrop-filter: blur(14px);
+}
+
+.dark-panel {
+  background: linear-gradient(145deg, rgba(88, 51, 64, 0.96), rgba(122, 66, 62, 0.86));
+}
+
+.section-glow {
+  background:
+    radial-gradient(circle at top, rgba(207, 169, 95, 0.16), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
 }
